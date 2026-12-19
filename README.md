@@ -12,7 +12,7 @@ Build and test with the .NET 11 SDK selected by `global.json`. Runtime packages 
 - `HoneyDrunk.AI` — runtime DI, default model router, cost-first policy, cost ledger, and telemetry constants.
 - `HoneyDrunk.AI.Providers.InMemory` — deterministic local provider for tests, evals, and canaries.
 - `HoneyDrunk.AI.Providers.Anthropic` — chat provider over the official Anthropic SDK (see below).
-- [`HoneyDrunk.AI.Providers.OpenAI`](src/HoneyDrunk.AI.Providers.OpenAI/README.md) — text chat, streaming and embeddings. Built, not released.
+- [`HoneyDrunk.AI.Providers.OpenAI`](src/HoneyDrunk.AI.Providers.OpenAI/README.md) — text chat, streaming and embeddings.
 - `HoneyDrunk.AI.Providers.AzureOpenAI` — non-packable ADR-0016 follow-up slot.
 
 ## OpenAI provider

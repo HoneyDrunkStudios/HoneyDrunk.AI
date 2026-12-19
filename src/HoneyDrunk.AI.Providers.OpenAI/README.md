@@ -1,6 +1,6 @@
 # HoneyDrunk.AI.Providers.OpenAI
 
-Text chat, streaming and embeddings for .NET 11 hosts using the official [OpenAI SDK](https://www.nuget.org/packages/OpenAI/2.15.0). Built, not released.
+Text chat, streaming and embeddings for .NET 11 hosts using the official [OpenAI SDK](https://www.nuget.org/packages/OpenAI/2.15.0).
 
 ## Register in the host
 

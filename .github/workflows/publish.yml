@@ -91,6 +91,7 @@ jobs:
         HoneyDrunk.AI
         HoneyDrunk.AI.Providers.InMemory
         HoneyDrunk.AI.Providers.Anthropic
+        HoneyDrunk.AI.Providers.OpenAI
       release-docs-url: 'https://github.com/HoneyDrunkStudios/HoneyDrunk.AI#readme'
       actions-ref: 'e3aa37c20dffe55155d95793465bcb6d94f280a2'
 
@@ -134,6 +135,7 @@ jobs:
           HoneyDrunk.AI
           HoneyDrunk.AI.Providers.InMemory
           HoneyDrunk.AI.Providers.Anthropic
+          HoneyDrunk.AI.Providers.OpenAI
     - name: Generate release notes
       id: notes
       uses: ./.github/actions-repo/.github/actions/release/generate-notes
@@ -145,6 +147,7 @@ jobs:
           HoneyDrunk.AI
           HoneyDrunk.AI.Providers.InMemory
           HoneyDrunk.AI.Providers.Anthropic
+          HoneyDrunk.AI.Providers.OpenAI
         docs-url: https://github.com/HoneyDrunkStudios/HoneyDrunk.AI#readme
     - name: Create GitHub Release after successful publication
       uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64
