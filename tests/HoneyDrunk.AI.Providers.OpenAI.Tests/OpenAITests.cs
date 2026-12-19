@@ -145,6 +145,19 @@ public sealed class OpenAITests : IDisposable
         Assert.Equal(0.016m, summary.TotalCost);
     }
 
+    /// <summary>A caller cannot modify a later routing decision through either public array.</summary>
+    [Fact]
+    public void Chat_declarations_are_isolated()
+    {
+        var snapshot = this.provider.DeclaredCapabilities;
+        var declaration = Assert.Single(snapshot);
+        declaration.SupportedRegions[0] = "changed";
+        snapshot[0] = declaration with { ModelId = "changed" };
+        var next = Assert.Single(this.provider.DeclaredCapabilities);
+        Assert.Equal("chat", next.ModelId);
+        Assert.Equal("example", Assert.Single(next.SupportedRegions));
+    }
+
     /// <summary>Rejects unconfigured IDs and unsupported chat before dispatch.</summary>
     [Fact]
     public async Task Invalid_requests_never_reach_sdk()
@@ -291,6 +304,7 @@ public sealed class OpenAITests : IDisposable
         {
             ModelId = "chat",
             SupportsStreaming = true,
+            SupportedRegions = ["example"],
             MaxContextTokens = 1000,
             DefaultMaxOutputTokens = 50,
             InputCostPerKToken = 1,

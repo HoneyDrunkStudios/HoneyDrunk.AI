@@ -27,9 +27,15 @@ internal sealed class OpenAIProviderOptionsValidator : IValidateOptions<OpenAIPr
         bool ValidId(string id) => !string.IsNullOrWhiteSpace(id) && !id.Any(char.IsWhiteSpace)
             && !id.Contains(options.ApiKey, StringComparison.Ordinal) && ids.Add(id);
 
-        foreach (var model in options.Models)
+        var chat = ValidateChat(options.Models, ValidId);
+        return chat.Failed ? chat : ValidateEmbeddings(options.EmbeddingModels, ValidId);
+    }
+
+    private static ValidateOptionsResult ValidateChat(IEnumerable<OpenAIModelOptions> models, Func<string, bool> validId)
+    {
+        foreach (var model in models)
         {
-            if (model is null || !ValidId(model.ModelId) || !ValidChatSettings(model))
+            if (model is null || !validId(model.ModelId) || !ValidChatSettings(model))
             {
                 return ValidateOptionsResult.Fail("OpenAI chat needs a unique ID, regions, valid context and output limits and two positive rates.");
             }
@@ -40,9 +46,14 @@ internal sealed class OpenAIProviderOptionsValidator : IValidateOptions<OpenAIPr
             }
         }
 
-        foreach (var model in options.EmbeddingModels)
+        return ValidateOptionsResult.Success;
+    }
+
+    private static ValidateOptionsResult ValidateEmbeddings(IEnumerable<OpenAIEmbeddingModelOptions> models, Func<string, bool> validId)
+    {
+        foreach (var model in models)
         {
-            if (model is null || !ValidId(model.ModelId) || model.Dimensions < 1 || !ValidRate(model.InputCostPerKToken))
+            if (model is null || !validId(model.ModelId) || model.Dimensions < 1 || !ValidRate(model.InputCostPerKToken))
             {
                 return ValidateOptionsResult.Fail("OpenAI embeddings need a unique ID, positive dimensions and a positive input rate.");
             }

@@ -28,16 +28,7 @@ public sealed class OpenAIModelProvider : IModelProvider
     public string ProviderId => Id;
 
     /// <summary>Gets chat candidates only. The router cannot route embedding requests.</summary>
-    public ModelCapabilityDeclaration[] DeclaredCapabilities => this.options.Models.Select(model => new ModelCapabilityDeclaration(
-        Id,
-        model.ModelId,
-        model.MaxContextTokens,
-        model.SupportsStreaming,
-        false,
-        false,
-        [.. model.SupportedRegions],
-        model.InputCostPerKToken,
-        model.OutputCostPerKToken)).ToArray();
+    public ModelCapabilityDeclaration[] DeclaredCapabilities => this.CreateCapabilitySnapshot();
 
     /// <inheritdoc />
     public IChatClient GetChatClient(string modelId)
@@ -56,4 +47,18 @@ public sealed class OpenAIModelProvider : IModelProvider
             ?? throw new ArgumentException("Unknown OpenAI embedding model.", nameof(modelId));
         return new OpenAIEmbeddingGenerator(model, this.api, this.recorder);
     }
+
+    // The contract exposes mutable arrays. Isolate each caller from the host and other routing decisions.
+    private ModelCapabilityDeclaration[] CreateCapabilitySnapshot() => [.. this.options.Models.Select(DeclareChatModel)];
+
+    private static ModelCapabilityDeclaration DeclareChatModel(OpenAIModelOptions model) => new(
+        Id,
+        model.ModelId,
+        model.MaxContextTokens,
+        model.SupportsStreaming,
+        false,
+        false,
+        [.. model.SupportedRegions],
+        model.InputCostPerKToken,
+        model.OutputCostPerKToken);
 }
