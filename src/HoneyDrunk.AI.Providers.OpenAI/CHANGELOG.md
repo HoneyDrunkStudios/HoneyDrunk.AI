@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - Unreleased
+
+### Added
+
+- `HoneyDrunk.AI.Providers.OpenAI` serves text chat, streaming and embeddings through the official `OpenAI` 2.15.0 SDK. Register it with `AddOpenAIModelProvider`.
+- The host supplies models, limits, capabilities and rates from App Configuration and credentials from Vault. Startup validation rejects incomplete settings.
+- OpenAI records usage and estimated cost in the runtime ledger and emits metadata through Kernel telemetry. Typed failures omit provider bodies. Embedding batches are checked before dispatch and returned in input order.
+
 ## [0.2.2] - 2026-11-05
 
 ### Changed
@@ -17,7 +25,7 @@
 | Microsoft.Extensions.Logging.Abstractions | 10.0.12 | 10.0.14 |
 | Microsoft.Extensions.Options.ConfigurationExtensions | 10.0.12 | 10.0.14 |
 
-## [Unreleased]
+## Earlier maintenance
 
 ### Changed
 
@@ -26,4 +34,3 @@
 ## [0.1.0]
 
 - Introduced `HoneyDrunk.AI.Providers.OpenAI` for the ADR-0016 HoneyDrunk.AI scaffold.
-

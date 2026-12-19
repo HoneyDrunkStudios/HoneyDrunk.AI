@@ -1,9 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- Provider methods are placeholders; do not publish a nonfunctional package. -->
-    <IsPackable>false</IsPackable>
+    <Description>OpenAI chat, streaming and embedding provider for HoneyDrunk.AI.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
-  <PropertyGroup><Description>HoneyDrunk.AI OpenAI provider package.</Description></PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\HoneyDrunk.AI.Abstractions\HoneyDrunk.AI.Abstractions.csproj" /></ItemGroup>
-  <ItemGroup><PackageReference Include="HoneyDrunk.Standards" Version="0.4.4" PrivateAssets="all" /></ItemGroup>
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="HoneyDrunk.AI.Providers.OpenAI.Tests" />
+    <ProjectReference Include="..\HoneyDrunk.AI\HoneyDrunk.AI.csproj" />
+    <PackageReference Include="HoneyDrunk.Standards" Version="0.4.4" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.ML.Tokenizers.Data.Cl100kBase" Version="3.0.0" />
+    <PackageReference Include="OpenAI" Version="2.15.0" />
+  </ItemGroup>
 </Project>

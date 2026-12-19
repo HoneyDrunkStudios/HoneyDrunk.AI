@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0] - Unreleased
+
+### Added
+
+- `HoneyDrunk.AI.Providers.OpenAI` serves text chat, streaming and embeddings through the official `OpenAI` 2.15.0 SDK. Register it with `AddOpenAIModelProvider`.
+- The host supplies models, limits, capabilities and rates from App Configuration and credentials from Vault. Startup validation rejects incomplete settings.
+- OpenAI records usage and estimated cost in the runtime ledger and emits metadata through Kernel telemetry. Typed failures omit provider bodies. Embedding batches are checked before dispatch and returned in input order.
+
+### Changed
+
+- The stateless router now resolves providers from the caller's scope so they can use scoped Kernel telemetry. Resolve it within the host request scope.
+
 ## [0.3.0] - 2026-11-07
 
 ### Added

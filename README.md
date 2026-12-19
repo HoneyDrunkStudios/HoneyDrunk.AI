@@ -12,9 +12,14 @@ Build and test with the .NET 11 SDK selected by `global.json`. Runtime packages 
 - `HoneyDrunk.AI` — runtime DI, default model router, cost-first policy, cost ledger, and telemetry constants.
 - `HoneyDrunk.AI.Providers.InMemory` — deterministic local provider for tests, evals, and canaries.
 - `HoneyDrunk.AI.Providers.Anthropic` — chat provider over the official Anthropic SDK (see below).
-- `HoneyDrunk.AI.Providers.OpenAI`, `HoneyDrunk.AI.Providers.AzureOpenAI` — ADR-0016 follow-up provider slots.
+- [`HoneyDrunk.AI.Providers.OpenAI`](src/HoneyDrunk.AI.Providers.OpenAI/README.md) — text chat, streaming and embeddings. Built, not released.
+- `HoneyDrunk.AI.Providers.AzureOpenAI` — non-packable ADR-0016 follow-up slot.
 
-The OpenAI and Azure OpenAI slots still throw `NotImplementedException` and are deliberately non-packable. Releases include Abstractions, the core runtime, the InMemory provider and the Anthropic provider.
+## OpenAI provider
+
+Register `AddOpenAIModelProvider` alongside Anthropic. Configure chat and embedding models separately, with prices and limits from App Configuration and the key from Vault. Resolve the router in the caller's scope for Kernel telemetry. Only chat models participate in routing. Supply the configured generator from `GetEmbeddingGenerator` to embedding consumers.
+
+See the [provider guide](src/HoneyDrunk.AI.Providers.OpenAI/README.md) for batch limits, usage accounting, typed failures and the optional paid smoke test.
 
 ## Anthropic provider
 
