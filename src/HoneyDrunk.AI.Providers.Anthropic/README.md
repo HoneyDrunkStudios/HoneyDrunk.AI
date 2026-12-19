@@ -1,11 +1,5 @@
 # HoneyDrunk.AI.Providers.Anthropic
 
-Anthropic provider slot; implementation deferred to an ADR-0016 follow-up.
+Published since 0.3.0, this package provides text chat and streaming through the official Anthropic SDK. It supports neither embeddings nor vision or tools.
 
-## Release status
-
-Audited, not released. This provider is non-packable while its client methods throw `NotImplementedException`. Implementation and validation are required before NuGet installation is available.
-
-## Public API
-
-See XML documentation and ADR-0016 for the initial public surface.
+Register `AddAnthropicModelProvider` with the host's Vault credential and models from App Configuration. See the [registration example and operational notes](https://github.com/HoneyDrunkStudios/HoneyDrunk.AI#anthropic-provider) for configuration, refusals, retries and the opt-in smoke test.

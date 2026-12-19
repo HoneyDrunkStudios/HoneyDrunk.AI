@@ -22,7 +22,8 @@ public static class ServiceCollectionExtensions
             services.Configure(configure);
         }
 
-        services.AddSingleton<IModelRouter, DefaultModelRouter>();
+        // Resolve providers in the caller scope so Kernel telemetry retains per-request context.
+        services.AddTransient<IModelRouter, DefaultModelRouter>();
         services.AddSingleton<ICostLedger, DefaultCostLedger>();
         services.AddSingleton<IRoutingPolicy, CostFirstRoutingPolicy>();
         services.AddSingleton<PolicyLoader>();
