@@ -1,6 +1,7 @@
 using HoneyDrunk.AI.Abstractions.Chat;
 using HoneyDrunk.AI.Abstractions.Embeddings;
 using HoneyDrunk.AI.Abstractions.Providers;
+using HoneyDrunk.AI.Abstractions.Search;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -10,7 +11,7 @@ namespace HoneyDrunk.AI.Providers.Anthropic;
 /// <param name="options">The provider options.</param>
 /// <param name="api">The Messages API seam.</param>
 /// <param name="loggerFactory">The logger factory.</param>
-public sealed class AnthropicModelProvider(IOptions<AnthropicProviderOptions> options, IAnthropicMessagesApi api, ILoggerFactory loggerFactory) : IModelProvider
+public sealed class AnthropicModelProvider(IOptions<AnthropicProviderOptions> options, IAnthropicMessagesApi api, ILoggerFactory loggerFactory) : IModelProvider, IWebSearchProvider
 {
     /// <summary>The provider identifier.</summary>
     public const string Id = "anthropic";
@@ -30,6 +31,13 @@ public sealed class AnthropicModelProvider(IOptions<AnthropicProviderOptions> op
     {
         var model = this.FindModel(modelId);
         return new AnthropicChatClient(model.ModelId, model, this.api, this.loggerFactory.CreateLogger<AnthropicModelProvider>());
+    }
+
+    /// <inheritdoc />
+    public IWebSearchClient GetWebSearchClient(string modelId)
+    {
+        var model = this.FindModel(modelId);
+        return new AnthropicWebSearchClient(model.ModelId, model, this.api, this.loggerFactory.CreateLogger<AnthropicModelProvider>());
     }
 
     /// <inheritdoc />

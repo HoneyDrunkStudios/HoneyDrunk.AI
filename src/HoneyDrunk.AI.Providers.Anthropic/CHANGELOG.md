@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] - 2026-12-20
+
+### Added
+
+- Web search: `AnthropicModelProvider` implements `IWebSearchProvider` with the basic web search tool.
+
 ## [0.2.2] - 2026-11-05
 
 ### Changed

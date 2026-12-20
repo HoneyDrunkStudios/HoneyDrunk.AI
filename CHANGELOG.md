@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0] - 2026-12-20
+
+### Added
+
+- `HoneyDrunk.AI.Abstractions.Search`: `IWebSearchProvider` and `IWebSearchClient`, an optional capability beside `IModelProvider` for models that can search the public web while they answer. `WebSearchOptions` caps the searches and filters domains; `WebSearchCompletion` carries the answer, the pages the searches returned, the billed search count and the token usage.
+- `HoneyDrunk.AI.Providers.Anthropic` implements it with Anthropic's basic web search tool. Sources come from the API's result blocks, never from addresses the model wrote, and an answer cut off or paused is marked as not complete.
+
+### Notes
+
+- Anthropic bills each search on top of the tokens, and search results count as input tokens. `InputCostPerKToken` and `OutputCostPerKToken` do not cover the search fee: the caller adds `SearchCount` times its own configured rate.
+- The router does not know about web search. A host picks a configured model and asks the provider for its search client.
+- `IChatClient`, `IModelProvider` and `ModelCapabilityDeclaration` are unchanged.
+
 ## [0.4.0] - 2026-12-19
 
 ### Added
