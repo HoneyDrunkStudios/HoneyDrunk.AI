@@ -72,6 +72,28 @@ public sealed class AnthropicWebSearchClientTests
             completion.Sources);
     }
 
+    /// <summary>A page cited only in text written before a later search is not cited: that text is not part of the answer.</summary>
+    [Fact]
+    public async Task A_page_cited_only_before_the_last_search_is_not_marked()
+    {
+        const string response = """
+            {"id":"msg_1","type":"message","role":"assistant","model":"test-model-a","stop_reason":"end_turn","stop_sequence":null,
+             "content":[
+              {"type":"web_search_tool_result","tool_use_id":"srvtoolu_1","caller":{"type":"direct"},"content":[{"type":"web_search_result","url":"https://one.example/a","title":"One","encrypted_content":"x","page_age":null}]},
+              {"type":"text","text":"An early note.","citations":[{"type":"web_search_result_location","url":"https://one.example/a","title":"One","encrypted_index":"x","cited_text":"early"}]},
+              {"type":"web_search_tool_result","tool_use_id":"srvtoolu_2","caller":{"type":"direct"},"content":[{"type":"web_search_result","url":"https://two.example/b","title":"Two","encrypted_content":"x","page_age":null}]},
+              {"type":"text","text":"The answer.","citations":[{"type":"web_search_result_location","url":"https://two.example/b","title":"Two","encrypted_index":"x","cited_text":"late"}]}],
+             "usage":{"input_tokens":10,"output_tokens":5,"server_tool_use":{"web_search_requests":2,"web_fetch_requests":0}}}
+            """;
+
+        var completion = await AskAsync(response);
+
+        Assert.Equal("The answer.", completion.Message.Content);
+        Assert.Equal(
+            [new WebSource(new Uri("https://one.example/a"), "One", false), new WebSource(new Uri("https://two.example/b"), "Two", true)],
+            completion.Sources);
+    }
+
     /// <summary>The tokens and the searches the API billed are carried across, so a caller can price the call.</summary>
     [Fact]
     public async Task Usage_holds_the_tokens_and_the_billed_searches()

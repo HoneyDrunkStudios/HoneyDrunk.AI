@@ -70,6 +70,7 @@ internal static class AnthropicResponseMapper
             else if (block.TryPickWebSearchToolResult(out var result))
             {
                 answer.Clear();
+                cited.Clear();
                 if (result.Content.TryPickWebSearchResultBlocks(out var pages))
                 {
                     found.AddRange(pages
@@ -99,13 +100,9 @@ internal static class AnthropicResponseMapper
 
     private static void AddCited(TextBlock text, HashSet<Uri> cited)
     {
-        foreach (var citation in text.Citations ?? [])
-        {
-            if (citation.TryPickCitationsWebSearchResultLocation(out var location) && WebAddress(location.Url) is { } address)
-            {
-                cited.Add(address);
-            }
-        }
+        cited.UnionWith((text.Citations ?? [])
+            .Select(citation => citation.TryPickCitationsWebSearchResultLocation(out var location) ? WebAddress(location.Url) : null)
+            .OfType<Uri>());
     }
 
     // Only an absolute http or https address is a web page; anything else a result holds is dropped.
