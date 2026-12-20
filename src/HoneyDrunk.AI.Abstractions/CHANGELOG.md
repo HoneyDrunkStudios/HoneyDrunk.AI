@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] - 2026-12-20
+
+### Added
+
+- `HoneyDrunk.AI.Abstractions.Search`: `IWebSearchProvider`, `IWebSearchClient`, `WebSearchOptions`, `WebSearchCompletion` and `WebSource`.
+
 ## [0.2.2] - 2026-11-05
 
 ### Changed
